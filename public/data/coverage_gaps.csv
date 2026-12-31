@@ -1,0 +1,12 @@
+# SIMULATED DATA - AeroTrack demo dataset, not real telemetry. Not mobile subscriber data.
+gap_id,drone_id,lat,lon,rssi_dbm,network_provider,network_type,reason,timestamp
+CG-001,AERO-04,36.96618,-122.02630,-81.1,SkyNet,5G,weak-signal,2026-12-30T03:00:00Z
+CG-002,AERO-05,36.66271,-122.43637,-87.5,AeroMesh,LTE,weak-signal,2026-12-30T03:00:00Z
+CG-003,AERO-06,36.86118,-122.26205,-90.6,GlobalLink,4G,weak-signal,2026-12-30T03:00:00Z
+CG-004,AERO-05,36.68829,-122.40459,-87.6,AeroMesh,5G,unavailable,2026-12-30T03:30:00Z
+CG-005,AERO-06,36.89070,-122.27434,-95.2,GlobalLink,5G,unavailable,2026-12-30T03:30:00Z
+CG-006,AERO-02,36.88973,-122.06278,-81.6,AeroMesh,LTE,weak-signal,2026-12-30T04:00:00Z
+CG-007,AERO-05,36.69272,-122.43963,-91.9,AeroMesh,4G,unavailable,2026-12-30T04:00:00Z
+CG-008,AERO-06,36.86774,-122.26885,-95.1,GlobalLink,5G,unavailable,2026-12-30T04:00:00Z
+CG-009,AERO-05,36.69562,-122.41772,-95.3,AeroMesh,LTE,unavailable,2026-12-30T04:30:00Z
+CG-010,AERO-06,36.89338,-122.26534,-85.2,GlobalLink,5G,weak-signal,2026-12-30T04:30:00Z

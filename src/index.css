@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-navy-950;
+  }
+  body {
+    @apply font-body text-slate-300 antialiased;
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(47, 123, 255, 0.13), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(34, 211, 238, 0.09), transparent 55%),
+      radial-gradient(1000px 700px at 50% 110%, rgba(139, 92, 246, 0.1), transparent 60%),
+      linear-gradient(175deg, #060b18 0%, #04070f 55%, #050914 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .panel {
+    @apply rounded-xl border border-navy-600/40 bg-navy-850/70 shadow-card backdrop-blur-xl;
+    background-image: linear-gradient(160deg, rgba(103, 232, 249, 0.045) 0%, rgba(10, 20, 40, 0) 38%);
+  }
+  .panel-hover {
+    @apply transition duration-300 hover:border-cyan-400/40 hover:shadow-glow-cyan;
+  }
+  .sim-badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-amber-300;
+  }
+  .live-badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-emerald-400/50 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-300;
+  }
+  .icon-chip {
+    @apply flex h-8 w-8 items-center justify-center rounded-lg border border-navy-600/60 bg-navy-800/80;
+  }
+  .section-title {
+    @apply font-display text-sm font-semibold tracking-wide text-slate-200;
+  }
+  .scanline {
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(34, 211, 238, 0.02) 4px
+    );
+  }
+  .text-glow-cyan {
+    text-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+  }
+  .animate-rise {
+    animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1f3a6b, #16294e);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f4f8b;
+}
