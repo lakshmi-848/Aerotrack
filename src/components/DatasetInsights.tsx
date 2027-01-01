@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Database, MapPin } from 'lucide-react';
 import { loadDatasets, type DatasetBundle } from '@/analytics/loadDatasets';
 import { availabilityProbability, clusterGaps, COVERAGE_THRESHOLDS, detectAnomalies } from '@/analytics/network';
+import { TrafficChart } from '@/components/TrafficChart';
 
 // Explainable sample-data panel for the Network Analytics page. Loads the
 // bundled SIMULATED datasets and shows rule-based (not AI) analytics results
@@ -39,6 +40,22 @@ export function DatasetInsights() {
   const strongPct = bundle.coverage.length ? Math.round((bundle.coverage.filter((r) => r.networkAvailable && r.rssi > COVERAGE_THRESHOLDS.WEAK_RSSI_DBM).length / bundle.coverage.length) * 100) : 0;
   const anomalies = detectAnomalies(bundle.coverage);
   const gapClusters = clusterGaps(bundle.gaps);
+  // Fleet-wide TX/RX per hour from network_traffic.csv, last 24 hours — the
+  // one dataset previously loaded but not visualized.
+  const trafficChart = useMemo(() => {
+    const byHour = new Map<string, { tx: number; rx: number }>();
+    for (const t of bundle.traffic) {
+      const hour = t.timestamp.slice(0, 13);
+      const b = byHour.get(hour) ?? { tx: 0, rx: 0 };
+      b.tx += t.txKB;
+      b.rx += t.rxKB;
+      byHour.set(hour, b);
+    }
+    return [...byHour.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-24)
+      .map(([hour, v]) => ({ label: `${hour.slice(11)}:00`, tx: v.tx, rx: v.rx }));
+  }, [bundle.traffic]);
 
   return (
     <div className="panel p-4">
@@ -84,6 +101,14 @@ export function DatasetInsights() {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="mt-3">
+        <div className="mb-1 flex items-center justify-between">
+          <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Fleet traffic from dataset (KB/h, last 24 h)</span>
+          <span className="font-mono text-[10px] text-slate-600">source: network_traffic.csv</span>
+        </div>
+        <TrafficChart data={trafficChart} />
       </div>
 
       <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
