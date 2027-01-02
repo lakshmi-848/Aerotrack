@@ -40,6 +40,8 @@ export function DatasetInsights() {
   const strongPct = bundle.coverage.length ? Math.round((bundle.coverage.filter((r) => r.networkAvailable && r.rssi > COVERAGE_THRESHOLDS.WEAK_RSSI_DBM).length / bundle.coverage.length) * 100) : 0;
   const anomalies = detectAnomalies(bundle.coverage);
   const gapClusters = clusterGaps(bundle.gaps);
+  const providerCounts = countBy(bundle.coverage.map((r) => r.networkProvider).filter((p): p is string => !!p));
+  const typeCounts = countBy(bundle.coverage.map((r) => r.networkType).filter((t): t is string => !!t));
   // Fleet-wide TX/RX per hour from network_traffic.csv, last 24 hours — the
   // one dataset previously loaded but not visualized.
   const trafficChart = useMemo(() => {
@@ -73,6 +75,17 @@ export function DatasetInsights() {
         <Stat label="Coverage gaps found" value={`${bundle.gaps.length}`} note={`RSSI ≤ ${COVERAGE_THRESHOLDS.WEAK_RSSI_DBM} dBm or unavailable`} accent="text-rose-300" />
         <Stat label="Signal anomalies" value={`${anomalies.length}`} note="RSSI deviating ≥12 dBm from drone median" accent="text-amber-300" />
         <Stat label="Gap clusters" value={`${gapClusters.length}`} note={gapClusters.map((c) => `${c.lat.toFixed(2)}, ${c.lon.toFixed(2)} (${c.count})`).join(' · ') || 'none'} accent="text-violet-soft" />
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-slate-400">
+        <span className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Providers / types:</span>
+        {providerCounts.map(([p, n]) => (
+          <span key={p}>{p}: <span className="text-slate-200">{n}</span></span>
+        ))}
+        {typeCounts.map(([t, n]) => (
+          <span key={t} className="rounded border border-cyan-400/30 bg-cyan-400/10 px-1.5 py-0.5 text-cyan-300">{t}: {n}</span>
+        ))}
+        <span className="text-slate-600">source: network_coverage.csv</span>
       </div>
 
       <div className="mt-3 rounded-xl border border-navy-600/40 bg-navy-900/50 p-3">
@@ -117,6 +130,12 @@ export function DatasetInsights() {
       </p>
     </div>
   );
+}
+
+function countBy(values: string[]): Array<[string, number]> {
+  const m = new Map<string, number>();
+  for (const v of values) m.set(v, (m.get(v) ?? 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
 }
 
 function Stat({ label, value, note, accent = 'text-cyan-300' }: { label: string; value: string; note: string; accent?: string }) {
